@@ -12,13 +12,61 @@ const frameEl = document.getElementById('frame')!;
 let scheme: 'light' | 'dark' = 'light';
 let bridge: AppBridge | undefined;
 
+/**
+ * For display only: an embedded resource whose text is JSON (the A2UI payload)
+ * is shown parsed instead of as one escaped string. "Copy raw JSON" copies the
+ * payload exactly as received.
+ */
+const forDisplay = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(forDisplay);
+  if (!value || typeof value !== 'object') return value;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (k === 'text' && typeof v === 'string' && /json/.test(String((value as { mimeType?: unknown }).mimeType))) {
+      try {
+        out[k] = JSON.parse(v);
+        out['(note)'] = 'text shown parsed; copy raw JSON for the exact string';
+        continue;
+      } catch {
+        /* not JSON after all: show as is */
+      }
+    }
+    out[k] = forDisplay(v);
+  }
+  return out;
+};
+
+/** Appends a log entry: label + one-line preview; expand for the full, untruncated payload. */
 const log = (label: string, detail?: unknown, cls = '') => {
-  const div = document.createElement('div');
-  div.className = `log-entry ${cls}`;
-  div.innerHTML = `<b></b> <span></span>`;
-  div.querySelector('b')!.textContent = label;
-  div.querySelector('span')!.textContent = detail === undefined ? '' : JSON.stringify(detail).slice(0, 600);
-  logEl.prepend(div);
+  const entry = document.createElement(detail === undefined ? 'div' : 'details');
+  entry.className = `log-entry ${cls}`;
+  const head = document.createElement(detail === undefined ? 'div' : 'summary');
+  const b = document.createElement('b');
+  b.textContent = label;
+  head.append(b);
+  if (detail !== undefined) {
+    const raw = JSON.stringify(detail) ?? String(detail);
+    const preview = document.createElement('span');
+    preview.className = 'preview';
+    preview.textContent = ` ${raw.length > 120 ? `${raw.slice(0, 120)}…` : raw} (${raw.length.toLocaleString()} chars)`;
+    head.append(preview);
+
+    const copy = document.createElement('button');
+    copy.className = 'copy';
+    copy.textContent = 'Copy raw JSON';
+    copy.addEventListener('click', () => {
+      void navigator.clipboard.writeText(JSON.stringify(detail, null, 2)).then(() => {
+        copy.textContent = 'Copied';
+        setTimeout(() => (copy.textContent = 'Copy raw JSON'), 1200);
+      });
+    });
+    const pre = document.createElement('pre');
+    pre.textContent = JSON.stringify(forDisplay(detail), null, 2);
+    entry.append(head, copy, pre);
+  } else {
+    entry.append(head);
+  }
+  logEl.prepend(entry);
 };
 
 const hostStyles = () => ({
@@ -39,6 +87,7 @@ async function open(catalog: string, theme?: string) {
   const args: Record<string, unknown> = { catalog, ...(theme ? { theme } : {}) };
   log('model → tools/call open_customer_profile', args);
   const result = await client.callTool({ name: 'open_customer_profile', arguments: args });
+  log('   ← result', result, 'model');
   // Like a real host: the app URI comes from the tool's _meta.ui.resourceUri (content-hashed).
   const { tools } = await client.listTools();
   const uri = (tools.find((t) => t.name === 'open_customer_profile')?._meta as { ui?: { resourceUri?: string } } | undefined)
@@ -77,7 +126,7 @@ async function open(catalog: string, theme?: string) {
   bridge.oncalltool = async (params) => {
     log('app → tools/call ' + params.name, params.arguments);
     const r = await client.callTool(params);
-    log('   ← result', r.structuredContent ?? '(a2ui/text)');
+    log('   ← result', r);
     return r as never;
   };
 }
