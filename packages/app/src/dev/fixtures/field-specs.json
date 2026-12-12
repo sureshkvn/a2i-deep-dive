@@ -1,0 +1,338 @@
+[
+  {
+    "name": "fullName",
+    "label": "Full name",
+    "widget": "text",
+    "messages": {
+      "required": "Full name is required",
+      "minLength": "Full name is too short",
+      "maxLength": "Full name is too long",
+      "pattern": "Use letters, spaces, apostrophes and hyphens",
+      "format": "Full name has an invalid format",
+      "enum": "Choose a full name from the list"
+    }
+  },
+  {
+    "name": "email",
+    "label": "Email",
+    "widget": "email",
+    "messages": {
+      "required": "Email is required",
+      "minLength": "Email is too short",
+      "maxLength": "Email is too long",
+      "pattern": "Enter a valid email address",
+      "format": "Enter a valid email address",
+      "enum": "Choose a email from the list"
+    },
+    "remoteCheck": {
+      "tool": "check_email_available",
+      "args": {
+        "email": "email",
+        "customerId": "=customerId"
+      }
+    }
+  },
+  {
+    "name": "phone",
+    "label": "Phone",
+    "widget": "tel",
+    "placeholder": "+1 732 555 0142",
+    "messages": {
+      "required": "Phone is required",
+      "minLength": "Phone is too short",
+      "maxLength": "Phone is too long",
+      "pattern": "Use digits, spaces, ( ) and -, optionally starting with +",
+      "format": "Phone has an invalid format",
+      "enum": "Choose a phone from the list"
+    },
+    "remoteCheck": {
+      "tool": "check_phone",
+      "args": {
+        "phone": "phone"
+      }
+    }
+  },
+  {
+    "name": "address.line1",
+    "label": "Address line 1",
+    "widget": "text",
+    "group": "address",
+    "messages": {
+      "required": "Address line 1 is required",
+      "minLength": "Address line 1 is required",
+      "maxLength": "Address line 1 is too long",
+      "pattern": "Address line 1 has an invalid format",
+      "format": "Address line 1 has an invalid format",
+      "enum": "Choose a address line 1 from the list"
+    }
+  },
+  {
+    "name": "address.line2",
+    "label": "Address line 2 (optional)",
+    "widget": "text",
+    "group": "address",
+    "messages": {
+      "required": "Address line 2 is required",
+      "minLength": "Address line 2 is too short",
+      "maxLength": "Address line 2 is too long",
+      "pattern": "Address line 2 has an invalid format",
+      "format": "Address line 2 has an invalid format",
+      "enum": "Choose a address line 2 from the list"
+    }
+  },
+  {
+    "name": "address.city",
+    "label": "City",
+    "widget": "text",
+    "group": "address",
+    "messages": {
+      "required": "City is required",
+      "minLength": "City is required",
+      "maxLength": "City is too long",
+      "pattern": "City has an invalid format",
+      "format": "City has an invalid format",
+      "enum": "Choose a city from the list"
+    }
+  },
+  {
+    "name": "address.state",
+    "label": "State",
+    "widget": "select",
+    "group": "address",
+    "options": [
+      {
+        "label": "AL - Alabama",
+        "value": "AL"
+      },
+      {
+        "label": "AK - Alaska",
+        "value": "AK"
+      },
+      {
+        "label": "AZ - Arizona",
+        "value": "AZ"
+      },
+      {
+        "label": "AR - Arkansas",
+        "value": "AR"
+      },
+      {
+        "label": "CA - California",
+        "value": "CA"
+      },
+      {
+        "label": "CO - Colorado",
+        "value": "CO"
+      },
+      {
+        "label": "CT - Connecticut",
+        "value": "CT"
+      },
+      {
+        "label": "DE - Delaware",
+        "value": "DE"
+      },
+      {
+        "label": "DC - District of Columbia",
+        "value": "DC"
+      },
+      {
+        "label": "FL - Florida",
+        "value": "FL"
+      },
+      {
+        "label": "GA - Georgia",
+        "value": "GA"
+      },
+      {
+        "label": "HI - Hawaii",
+        "value": "HI"
+      },
+      {
+        "label": "ID - Idaho",
+        "value": "ID"
+      },
+      {
+        "label": "IL - Illinois",
+        "value": "IL"
+      },
+      {
+        "label": "IN - Indiana",
+        "value": "IN"
+      },
+      {
+        "label": "IA - Iowa",
+        "value": "IA"
+      },
+      {
+        "label": "KS - Kansas",
+        "value": "KS"
+      },
+      {
+        "label": "KY - Kentucky",
+        "value": "KY"
+      },
+      {
+        "label": "LA - Louisiana",
+        "value": "LA"
+      },
+      {
+        "label": "ME - Maine",
+        "value": "ME"
+      },
+      {
+        "label": "MD - Maryland",
+        "value": "MD"
+      },
+      {
+        "label": "MA - Massachusetts",
+        "value": "MA"
+      },
+      {
+        "label": "MI - Michigan",
+        "value": "MI"
+      },
+      {
+        "label": "MN - Minnesota",
+        "value": "MN"
+      },
+      {
+        "label": "MS - Mississippi",
+        "value": "MS"
+      },
+      {
+        "label": "MO - Missouri",
+        "value": "MO"
+      },
+      {
+        "label": "MT - Montana",
+        "value": "MT"
+      },
+      {
+        "label": "NE - Nebraska",
+        "value": "NE"
+      },
+      {
+        "label": "NV - Nevada",
+        "value": "NV"
+      },
+      {
+        "label": "NH - New Hampshire",
+        "value": "NH"
+      },
+      {
+        "label": "NJ - New Jersey",
+        "value": "NJ"
+      },
+      {
+        "label": "NM - New Mexico",
+        "value": "NM"
+      },
+      {
+        "label": "NY - New York",
+        "value": "NY"
+      },
+      {
+        "label": "NC - North Carolina",
+        "value": "NC"
+      },
+      {
+        "label": "ND - North Dakota",
+        "value": "ND"
+      },
+      {
+        "label": "OH - Ohio",
+        "value": "OH"
+      },
+      {
+        "label": "OK - Oklahoma",
+        "value": "OK"
+      },
+      {
+        "label": "OR - Oregon",
+        "value": "OR"
+      },
+      {
+        "label": "PA - Pennsylvania",
+        "value": "PA"
+      },
+      {
+        "label": "RI - Rhode Island",
+        "value": "RI"
+      },
+      {
+        "label": "SC - South Carolina",
+        "value": "SC"
+      },
+      {
+        "label": "SD - South Dakota",
+        "value": "SD"
+      },
+      {
+        "label": "TN - Tennessee",
+        "value": "TN"
+      },
+      {
+        "label": "TX - Texas",
+        "value": "TX"
+      },
+      {
+        "label": "UT - Utah",
+        "value": "UT"
+      },
+      {
+        "label": "VT - Vermont",
+        "value": "VT"
+      },
+      {
+        "label": "VA - Virginia",
+        "value": "VA"
+      },
+      {
+        "label": "WA - Washington",
+        "value": "WA"
+      },
+      {
+        "label": "WV - West Virginia",
+        "value": "WV"
+      },
+      {
+        "label": "WI - Wisconsin",
+        "value": "WI"
+      },
+      {
+        "label": "WY - Wyoming",
+        "value": "WY"
+      }
+    ],
+    "messages": {
+      "required": "State is required",
+      "minLength": "State is too short",
+      "maxLength": "State is too long",
+      "pattern": "State has an invalid format",
+      "format": "State has an invalid format",
+      "enum": "Choose a state from the list"
+    }
+  },
+  {
+    "name": "address.postalCode",
+    "label": "Postal code",
+    "widget": "text",
+    "group": "address",
+    "messages": {
+      "required": "Postal code is required",
+      "minLength": "Postal code is too short",
+      "maxLength": "Postal code is too long",
+      "pattern": "Use a 5-digit ZIP or ZIP+4 (12345-6789)",
+      "format": "Postal code has an invalid format",
+      "enum": "Choose a postal code from the list"
+    },
+    "remoteCheck": {
+      "tool": "check_postal_code",
+      "args": {
+        "postalCode": "address.postalCode",
+        "state": "address.state"
+      }
+    }
+  }
+]

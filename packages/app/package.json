@@ -1,0 +1,38 @@
+{
+  "name": "@a2i/app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MCP App (React, single-file bundle) that renders the A2UI customer-profile surface",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build && vite build -c vite.devhost.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@a2i/contracts": "workspace:*",
+    "@a2ui/react": "0.17.1",
+    "@a2ui/web_core": "0.18.0",
+    "@cfworker/json-schema": "^4.1.1",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.60.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/core": "^2.5.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "C-1001",
+    "fullName": "Jane Doe",
+    "email": "jane.doe@example.com",
+    "phone": "+17325550142",
+    "address": {
+      "line1": "12 Orchard Lane",
+      "line2": "Apt 4B",
+      "city": "Princeton",
+      "state": "NJ",
+      "postalCode": "08540"
+    },
+    "version": 1
+  },
+  {
+    "id": "C-1002",
+    "fullName": "Ravi Kumar",
+    "email": "ravi.kumar@example.com",
+    "phone": "+14155550199",
+    "address": {
+      "line1": "500 Howard Street",
+      "city": "San Francisco",
+      "state": "CA",
+      "postalCode": "94105"
+    },
+    "version": 1
+  }
+]

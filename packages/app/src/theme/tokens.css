@@ -1,0 +1,30 @@
+/*
+ * Layer 1: semantic tokens (--cp-*). Components use ONLY these.
+ * Each defaults to the host's token (layer 0, set on :root by
+ * applyHostStyleVariables from hostContext.styles.variables), with a
+ * fallback for hosts that send none.
+ */
+:root {
+  --cp-surface: var(--color-background-primary, #ffffff);
+  --cp-surface-raised: var(--color-background-secondary, #f7f6f3);
+  --cp-text: var(--color-text-primary, #1a1915);
+  --cp-text-muted: var(--color-text-secondary, #6b6a65);
+  --cp-border: var(--color-border-primary, #dedcd5);
+  --cp-radius: var(--border-radius-md, 10px);
+  --cp-font: var(--font-sans, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);
+
+  --cp-accent: #2563eb;
+  --cp-accent-text: #ffffff;
+  --cp-accent-soft: color-mix(in srgb, var(--cp-accent) 12%, transparent);
+  --cp-danger: #b42318;
+  --cp-ok: #157f3b;
+  --cp-card-decor: none;
+  --cp-ribbon: none;
+}
+
+:root[data-theme='dark'] {
+  --cp-accent: #6ea8ff;
+  --cp-accent-text: #0b1220;
+  --cp-danger: #ff8a80;
+  --cp-ok: #6fd18f;
+}

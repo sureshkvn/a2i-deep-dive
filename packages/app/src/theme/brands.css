@@ -1,0 +1,30 @@
+/*
+ * Layer 2: brand themes. Each overrides only accents and decoration;
+ * backgrounds and text keep the host's tokens so the app still looks
+ * native in Claude. Dark overrides keep accent-on-surface contrast.
+ */
+
+:root[data-brand='holiday'] {
+  --cp-accent: #b91c1c;
+  --cp-accent-2: #166534;
+  --cp-card-decor: radial-gradient(circle at calc(100% - 18px) 18px, color-mix(in srgb, var(--cp-accent) 55%, transparent) 0 5px, transparent 6px);
+  --cp-ribbon: repeating-linear-gradient(135deg, var(--cp-accent) 0 12px, #ffffff 12px 18px, var(--cp-accent-2) 18px 30px, #ffffff 30px 36px);
+}
+:root[data-brand='holiday'][data-theme='dark'] {
+  --cp-accent: #f87171;
+  --cp-accent-2: #4ade80;
+  --cp-accent-text: #1a0606;
+}
+
+:root[data-brand='summer'] {
+  --cp-accent: #c2410c;
+  --cp-accent-2: #0e7490;
+  --cp-radius: 16px;
+  --cp-card-decor: linear-gradient(180deg, color-mix(in srgb, #fde68a 22%, transparent), transparent 90px);
+}
+:root[data-brand='summer'][data-theme='dark'] {
+  --cp-accent: #fb923c;
+  --cp-accent-2: #22d3ee;
+  --cp-accent-text: #1a0b02;
+  --cp-card-decor: linear-gradient(180deg, color-mix(in srgb, #f59e0b 14%, transparent), transparent 90px);
+}

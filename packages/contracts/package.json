@@ -1,0 +1,17 @@
+{
+  "name": "@a2i/contracts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Types and constants shared by the MCP server and the MCP App (no runtime dependencies)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "echo \"(contracts: no tests)\""
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

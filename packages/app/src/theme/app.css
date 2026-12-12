@@ -1,0 +1,84 @@
+/* Component styles. Only --cp-* tokens; no raw colors. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: transparent; /* let the host background show through */
+  color: var(--cp-text);
+  font-family: var(--cp-font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cp-app { display: flex; flex-direction: column; gap: 12px; padding: 12px; max-width: 640px; }
+.cp-empty { color: var(--cp-text-muted); }
+
+/* Toolbar (app chrome around the surface) */
+.cp-toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cp-toolbar-note { color: var(--cp-text-muted); font-size: 12px; margin-left: 4px; }
+.cp-chip {
+  border: 1px solid var(--cp-border); background: var(--cp-surface); color: var(--cp-text);
+  border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; text-decoration: none;
+}
+.cp-chip-on { background: var(--cp-accent); color: var(--cp-accent-text); border-color: var(--cp-accent); }
+
+/* Layout components */
+.cp-column { display: flex; flex-direction: column; gap: 8px; }
+.cp-row { display: flex; flex-direction: row; gap: 8px; flex-wrap: wrap; }
+.cp-card {
+  position: relative; overflow: hidden;
+  background: var(--cp-card-decor), var(--cp-surface-raised);
+  border: 1px solid var(--cp-border); border-radius: var(--cp-radius);
+  padding: 16px;
+}
+.cp-divider { border: 0; border-top: 1px solid var(--cp-border); margin: 4px 0; width: 100%; }
+
+/* Text */
+.cp-text p { margin: 0; }
+.cp-text h1, .cp-text h2, .cp-text h3 { margin: 0 0 2px; line-height: 1.25; }
+.cp-text h2 { font-size: 20px; }
+.cp-text-caption { font-size: 12px; color: var(--cp-danger); }
+.cp-text strong { color: var(--cp-text-muted); font-weight: 600; margin-right: 6px; }
+
+/* Buttons */
+.cp-button {
+  font: inherit; font-weight: 600; border-radius: calc(var(--cp-radius) - 2px);
+  padding: 7px 14px; cursor: pointer; border: 1px solid var(--cp-border);
+  background: var(--cp-surface); color: var(--cp-text);
+}
+.cp-button-primary { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-accent-text); }
+.cp-button-borderless { border-color: transparent; background: transparent; color: var(--cp-accent); }
+.cp-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.cp-button:focus-visible, .cp-chip:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+
+/* Fields */
+.cp-field { display: flex; flex-direction: column; gap: 3px; }
+.cp-field label, .cp-field legend { font-size: 12px; font-weight: 600; color: var(--cp-text-muted); }
+.cp-field input, .cp-field select, .cp-field textarea {
+  font: inherit; color: var(--cp-text); background: var(--cp-surface);
+  border: 1px solid var(--cp-border); border-radius: calc(var(--cp-radius) - 4px); padding: 7px 9px;
+}
+.cp-field input:focus, .cp-field select:focus { outline: 2px solid var(--cp-accent-soft); border-color: var(--cp-accent); }
+.cp-field-invalid input, .cp-field-invalid select { border-color: var(--cp-danger); }
+.cp-field-error { font-size: 12px; color: var(--cp-danger); }
+.cp-field-error[data-tier='remote']::before { content: '⟳ '; }
+.cp-field-error[data-tier='server']::before { content: '⛨ '; }
+.cp-field-pending { font-size: 12px; color: var(--cp-text-muted); }
+.cp-field-hint { font-size: 12px; color: var(--cp-ok); }
+.cp-check { display: flex; gap: 6px; align-items: center; }
+
+/* ValidatedForm */
+.cp-form { display: flex; flex-direction: column; gap: 10px; }
+.cp-form-title { margin: 0; font-size: 18px; }
+.cp-form-error {
+  border: 1px solid var(--cp-danger); color: var(--cp-danger); border-radius: calc(var(--cp-radius) - 4px);
+  padding: 8px 10px; font-size: 13px;
+}
+.cp-fieldset { border: 1px solid var(--cp-border); border-radius: calc(var(--cp-radius) - 2px); padding: 10px; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.cp-fieldset legend { padding: 0 4px; font-size: 12px; font-weight: 600; color: var(--cp-text-muted); }
+.cp-ribbon { height: 6px; margin: -16px -16px 4px; background: var(--cp-ribbon); }
+
+/* Mock host toolbar */
+.cp-dev { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; border-top: 1px dashed var(--cp-border); padding-top: 8px; color: var(--cp-text-muted); }
+.cp-dev-note { flex-basis: 100%; margin: 4px 0 0; color: var(--cp-text); }

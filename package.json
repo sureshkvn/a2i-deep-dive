@@ -1,0 +1,27 @@
+{
+  "name": "a2i-deep-dive",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Spike: MCP App rendering A2UI v1.0 surfaces (Customer Profile card + edit form) with three validation tiers and brand themes",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm --filter @a2i/app build",
+    "dev:server": "pnpm --filter @a2i/server dev",
+    "dev:app": "pnpm --filter @a2i/app dev",
+    "start": "pnpm build && pnpm --filter @a2i/server start",
+    "fixtures": "pnpm --filter @a2i/server fixtures",
+    "smoke": "pnpm --filter @a2i/server smoke",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "tunnel": "cloudflared tunnel --url http://localhost:8787"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

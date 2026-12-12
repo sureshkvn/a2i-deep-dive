@@ -1,0 +1,143 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "customer-profile",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "customer-profile",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "card"
+          ]
+        },
+        {
+          "id": "card",
+          "component": "Card",
+          "child": "card_body"
+        },
+        {
+          "id": "card_body",
+          "component": "Column",
+          "children": [
+            "card_title",
+            "card_address",
+            "card_email",
+            "card_phone",
+            "card_divider",
+            "card_actions"
+          ]
+        },
+        {
+          "id": "card_title",
+          "component": "Text",
+          "text": {
+            "@call": "formatString",
+            "args": {
+              "value": "## ${/customer/fullName}"
+            }
+          }
+        },
+        {
+          "id": "card_address",
+          "component": "Text",
+          "text": {
+            "@path": "/view/addressText"
+          }
+        },
+        {
+          "id": "card_email",
+          "component": "Text",
+          "text": {
+            "@call": "formatString",
+            "args": {
+              "value": "**Email** ${/customer/email}"
+            }
+          }
+        },
+        {
+          "id": "card_phone",
+          "component": "Text",
+          "text": {
+            "@call": "formatString",
+            "args": {
+              "value": "**Phone** ${/customer/phone}"
+            }
+          }
+        },
+        {
+          "id": "card_divider",
+          "component": "Divider"
+        },
+        {
+          "id": "card_actions",
+          "component": "Row",
+          "children": [
+            "card_edit"
+          ],
+          "justify": "end"
+        },
+        {
+          "id": "card_edit",
+          "component": "Button",
+          "child": "card_edit_label",
+          "action": {
+            "event": {
+              "name": "switch_profile_view",
+              "context": {
+                "customerId": {
+                  "@path": "/customer/id"
+                },
+                "catalog": {
+                  "@path": "/view/catalog"
+                },
+                "view": "edit"
+              }
+            }
+          },
+          "variant": "primary"
+        },
+        {
+          "id": "card_edit_label",
+          "component": "Text",
+          "text": "Edit profile"
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "customer-profile",
+      "path": "/",
+      "value": {
+        "customer": {
+          "id": "C-1001",
+          "fullName": "Jane Doe",
+          "email": "jane.doe@example.com",
+          "phone": "+17325550142",
+          "address": {
+            "line1": "12 Orchard Lane",
+            "line2": "Apt 4B",
+            "city": "Princeton",
+            "state": "NJ",
+            "postalCode": "08540"
+          },
+          "version": 1
+        },
+        "view": {
+          "addressText": "12 Orchard Lane, Apt 4B, Princeton, NJ 08540",
+          "catalog": "basic"
+        },
+        "form": {}
+      }
+    }
+  }
+]

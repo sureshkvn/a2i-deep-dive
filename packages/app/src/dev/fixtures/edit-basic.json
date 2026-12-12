@@ -1,0 +1,894 @@
+[
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "customer-profile",
+      "path": "/form",
+      "value": {
+        "values": {
+          "fullName": "Jane Doe",
+          "email": "jane.doe@example.com",
+          "phone": "+17325550142",
+          "address": {
+            "line1": "12 Orchard Lane",
+            "line2": "Apt 4B",
+            "city": "Princeton",
+            "state": [
+              "NJ"
+            ],
+            "postalCode": "08540"
+          }
+        },
+        "version": 1,
+        "errors": {},
+        "status": ""
+      }
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "customer-profile",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "edit"
+          ]
+        },
+        {
+          "id": "f_fullName",
+          "component": "TextField",
+          "label": "Full name",
+          "value": {
+            "@path": "/form/values/fullName"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  }
+                }
+              },
+              "message": "Full name is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "min": 2
+                }
+              },
+              "message": "Full name is too short"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "max": 80
+                }
+              },
+              "message": "Full name is too long"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "pattern": "^[A-Za-z][A-Za-z .'-]*$"
+                }
+              },
+              "message": "Use letters, spaces, apostrophes and hyphens"
+            }
+          ]
+        },
+        {
+          "id": "e_fullName",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/fullName"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_email",
+          "component": "TextField",
+          "label": "Email",
+          "value": {
+            "@path": "/form/values/email"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  }
+                }
+              },
+              "message": "Email is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  },
+                  "max": 254
+                }
+              },
+              "message": "Email is too long"
+            },
+            {
+              "condition": {
+                "@call": "email",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  }
+                }
+              },
+              "message": "Enter a valid email address"
+            }
+          ]
+        },
+        {
+          "id": "e_email",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/email"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_phone",
+          "component": "TextField",
+          "label": "Phone",
+          "value": {
+            "@path": "/form/values/phone"
+          },
+          "variant": "shortText",
+          "placeholder": "+1 732 555 0142",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/phone"
+                  }
+                }
+              },
+              "message": "Phone is required"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/phone"
+                  },
+                  "pattern": "^[+]?[0-9 ()-]{8,20}$"
+                }
+              },
+              "message": "Use digits, spaces, ( ) and -, optionally starting with +"
+            }
+          ]
+        },
+        {
+          "id": "e_phone",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/phone"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_address_line1",
+          "component": "TextField",
+          "label": "Address line 1",
+          "value": {
+            "@path": "/form/values/address/line1"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line1"
+                  }
+                }
+              },
+              "message": "Address line 1 is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line1"
+                  },
+                  "max": 100
+                }
+              },
+              "message": "Address line 1 is too long"
+            }
+          ]
+        },
+        {
+          "id": "e_address_line1",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/address/line1"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_address_line2",
+          "component": "TextField",
+          "label": "Address line 2 (optional)",
+          "value": {
+            "@path": "/form/values/address/line2"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line2"
+                  },
+                  "max": 100
+                }
+              },
+              "message": "Address line 2 is too long"
+            }
+          ]
+        },
+        {
+          "id": "e_address_line2",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/address/line2"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_address_city",
+          "component": "TextField",
+          "label": "City",
+          "value": {
+            "@path": "/form/values/address/city"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/city"
+                  }
+                }
+              },
+              "message": "City is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/city"
+                  },
+                  "max": 60
+                }
+              },
+              "message": "City is too long"
+            }
+          ]
+        },
+        {
+          "id": "e_address_city",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/address/city"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_address_state",
+          "component": "ChoicePicker",
+          "label": "State",
+          "variant": "mutuallyExclusive",
+          "filterable": true,
+          "options": [
+            {
+              "label": "AL - Alabama",
+              "value": "AL"
+            },
+            {
+              "label": "AK - Alaska",
+              "value": "AK"
+            },
+            {
+              "label": "AZ - Arizona",
+              "value": "AZ"
+            },
+            {
+              "label": "AR - Arkansas",
+              "value": "AR"
+            },
+            {
+              "label": "CA - California",
+              "value": "CA"
+            },
+            {
+              "label": "CO - Colorado",
+              "value": "CO"
+            },
+            {
+              "label": "CT - Connecticut",
+              "value": "CT"
+            },
+            {
+              "label": "DE - Delaware",
+              "value": "DE"
+            },
+            {
+              "label": "DC - District of Columbia",
+              "value": "DC"
+            },
+            {
+              "label": "FL - Florida",
+              "value": "FL"
+            },
+            {
+              "label": "GA - Georgia",
+              "value": "GA"
+            },
+            {
+              "label": "HI - Hawaii",
+              "value": "HI"
+            },
+            {
+              "label": "ID - Idaho",
+              "value": "ID"
+            },
+            {
+              "label": "IL - Illinois",
+              "value": "IL"
+            },
+            {
+              "label": "IN - Indiana",
+              "value": "IN"
+            },
+            {
+              "label": "IA - Iowa",
+              "value": "IA"
+            },
+            {
+              "label": "KS - Kansas",
+              "value": "KS"
+            },
+            {
+              "label": "KY - Kentucky",
+              "value": "KY"
+            },
+            {
+              "label": "LA - Louisiana",
+              "value": "LA"
+            },
+            {
+              "label": "ME - Maine",
+              "value": "ME"
+            },
+            {
+              "label": "MD - Maryland",
+              "value": "MD"
+            },
+            {
+              "label": "MA - Massachusetts",
+              "value": "MA"
+            },
+            {
+              "label": "MI - Michigan",
+              "value": "MI"
+            },
+            {
+              "label": "MN - Minnesota",
+              "value": "MN"
+            },
+            {
+              "label": "MS - Mississippi",
+              "value": "MS"
+            },
+            {
+              "label": "MO - Missouri",
+              "value": "MO"
+            },
+            {
+              "label": "MT - Montana",
+              "value": "MT"
+            },
+            {
+              "label": "NE - Nebraska",
+              "value": "NE"
+            },
+            {
+              "label": "NV - Nevada",
+              "value": "NV"
+            },
+            {
+              "label": "NH - New Hampshire",
+              "value": "NH"
+            },
+            {
+              "label": "NJ - New Jersey",
+              "value": "NJ"
+            },
+            {
+              "label": "NM - New Mexico",
+              "value": "NM"
+            },
+            {
+              "label": "NY - New York",
+              "value": "NY"
+            },
+            {
+              "label": "NC - North Carolina",
+              "value": "NC"
+            },
+            {
+              "label": "ND - North Dakota",
+              "value": "ND"
+            },
+            {
+              "label": "OH - Ohio",
+              "value": "OH"
+            },
+            {
+              "label": "OK - Oklahoma",
+              "value": "OK"
+            },
+            {
+              "label": "OR - Oregon",
+              "value": "OR"
+            },
+            {
+              "label": "PA - Pennsylvania",
+              "value": "PA"
+            },
+            {
+              "label": "RI - Rhode Island",
+              "value": "RI"
+            },
+            {
+              "label": "SC - South Carolina",
+              "value": "SC"
+            },
+            {
+              "label": "SD - South Dakota",
+              "value": "SD"
+            },
+            {
+              "label": "TN - Tennessee",
+              "value": "TN"
+            },
+            {
+              "label": "TX - Texas",
+              "value": "TX"
+            },
+            {
+              "label": "UT - Utah",
+              "value": "UT"
+            },
+            {
+              "label": "VT - Vermont",
+              "value": "VT"
+            },
+            {
+              "label": "VA - Virginia",
+              "value": "VA"
+            },
+            {
+              "label": "WA - Washington",
+              "value": "WA"
+            },
+            {
+              "label": "WV - West Virginia",
+              "value": "WV"
+            },
+            {
+              "label": "WI - Wisconsin",
+              "value": "WI"
+            },
+            {
+              "label": "WY - Wyoming",
+              "value": "WY"
+            }
+          ],
+          "value": {
+            "@path": "/form/values/address/state"
+          },
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/state"
+                  }
+                }
+              },
+              "message": "State is required"
+            }
+          ]
+        },
+        {
+          "id": "e_address_state",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/address/state"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "f_address_postalCode",
+          "component": "TextField",
+          "label": "Postal code",
+          "value": {
+            "@path": "/form/values/address/postalCode"
+          },
+          "variant": "shortText",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/postalCode"
+                  }
+                }
+              },
+              "message": "Postal code is required"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/postalCode"
+                  },
+                  "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+                }
+              },
+              "message": "Use a 5-digit ZIP or ZIP+4 (12345-6789)"
+            }
+          ]
+        },
+        {
+          "id": "e_address_postalCode",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/address/postalCode"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "edit",
+          "component": "Card",
+          "child": "edit_body"
+        },
+        {
+          "id": "edit_body",
+          "component": "Column",
+          "children": [
+            "edit_title",
+            "edit_form_error",
+            "f_fullName",
+            "e_fullName",
+            "f_email",
+            "e_email",
+            "f_phone",
+            "e_phone",
+            "f_address_line1",
+            "e_address_line1",
+            "f_address_line2",
+            "e_address_line2",
+            "f_address_city",
+            "e_address_city",
+            "f_address_state",
+            "e_address_state",
+            "f_address_postalCode",
+            "e_address_postalCode",
+            "edit_actions"
+          ]
+        },
+        {
+          "id": "edit_title",
+          "component": "Text",
+          "text": "## Edit profile"
+        },
+        {
+          "id": "edit_form_error",
+          "component": "Text",
+          "text": {
+            "@path": "/form/errors/_form"
+          }
+        },
+        {
+          "id": "edit_actions",
+          "component": "Row",
+          "children": [
+            "edit_cancel",
+            "edit_save"
+          ],
+          "justify": "end"
+        },
+        {
+          "id": "edit_cancel",
+          "component": "Button",
+          "child": "edit_cancel_label",
+          "action": {
+            "event": {
+              "name": "switch_profile_view",
+              "context": {
+                "customerId": "C-1001",
+                "view": "card",
+                "catalog": "basic"
+              }
+            }
+          }
+        },
+        {
+          "id": "edit_cancel_label",
+          "component": "Text",
+          "text": "Cancel"
+        },
+        {
+          "id": "edit_save",
+          "component": "Button",
+          "child": "edit_save_label",
+          "action": {
+            "event": {
+              "name": "update_customer_profile",
+              "context": {
+                "customerId": "C-1001",
+                "version": {
+                  "@path": "/form/version"
+                },
+                "catalog": "basic",
+                "values": {
+                  "@path": "/form/values"
+                }
+              }
+            }
+          },
+          "variant": "primary",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  }
+                }
+              },
+              "message": "Full name is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "min": 2
+                }
+              },
+              "message": "Full name is too short"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "max": 80
+                }
+              },
+              "message": "Full name is too long"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/fullName"
+                  },
+                  "pattern": "^[A-Za-z][A-Za-z .'-]*$"
+                }
+              },
+              "message": "Use letters, spaces, apostrophes and hyphens"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  }
+                }
+              },
+              "message": "Email is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  },
+                  "max": 254
+                }
+              },
+              "message": "Email is too long"
+            },
+            {
+              "condition": {
+                "@call": "email",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/email"
+                  }
+                }
+              },
+              "message": "Enter a valid email address"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/phone"
+                  }
+                }
+              },
+              "message": "Phone is required"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/phone"
+                  },
+                  "pattern": "^[+]?[0-9 ()-]{8,20}$"
+                }
+              },
+              "message": "Use digits, spaces, ( ) and -, optionally starting with +"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line1"
+                  }
+                }
+              },
+              "message": "Address line 1 is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line1"
+                  },
+                  "max": 100
+                }
+              },
+              "message": "Address line 1 is too long"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/line2"
+                  },
+                  "max": 100
+                }
+              },
+              "message": "Address line 2 is too long"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/city"
+                  }
+                }
+              },
+              "message": "City is required"
+            },
+            {
+              "condition": {
+                "@call": "length",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/city"
+                  },
+                  "max": 60
+                }
+              },
+              "message": "City is too long"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/state"
+                  }
+                }
+              },
+              "message": "State is required"
+            },
+            {
+              "condition": {
+                "@call": "required",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/postalCode"
+                  }
+                }
+              },
+              "message": "Postal code is required"
+            },
+            {
+              "condition": {
+                "@call": "regex",
+                "args": {
+                  "value": {
+                    "@path": "/form/values/address/postalCode"
+                  },
+                  "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+                }
+              },
+              "message": "Use a 5-digit ZIP or ZIP+4 (12345-6789)"
+            }
+          ]
+        },
+        {
+          "id": "edit_save_label",
+          "component": "Text",
+          "text": "Save"
+        }
+      ]
+    }
+  }
+]

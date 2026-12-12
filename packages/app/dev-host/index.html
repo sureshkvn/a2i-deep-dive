@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Local MCP Apps host (dev)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; display: grid; grid-template-columns: 1fr 380px; height: 100vh; }
+      body.dark { background: #1f1e1d; color: #f2f1ee; }
+      main { padding: 16px; overflow: auto; }
+      aside { border-left: 1px solid #ccc; padding: 12px; overflow: auto; font: 12px ui-monospace, monospace; }
+      .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      button { font: inherit; padding: 4px 10px; }
+      iframe { width: 100%; max-width: 680px; border: 1px dashed #aaa; min-height: 200px; display: block; background: transparent; }
+      .log-entry { border-bottom: 1px solid #ddd; padding: 4px 0; white-space: pre-wrap; word-break: break-word; }
+      .log-entry b { color: #2563eb; }
+      .model { color: #157f3b; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        A minimal MCP Apps host for local testing: it calls the entry tool on this server,
+        loads <code>ui://customer-profile/app</code> into a sandboxed iframe, and bridges the
+        app's tool calls to the server exactly as Claude would.
+      </p>
+      <div class="bar">
+        <button data-open="custom">Open profile (custom form)</button>
+        <button data-open="basic">Open profile (basic form)</button>
+        <button data-open="custom" data-theme="summer">Open, server hint: summer</button>
+        <button id="scheme">Toggle host light/dark</button>
+      </div>
+      <div id="frame"></div>
+    </main>
+    <aside><strong>Host log</strong><div id="log"></div></aside>
+    <script type="module" src="./devHost.ts"></script>
+  </body>
+</html>
