@@ -1,0 +1,7 @@
+[
+  { "id": "O-58213", "customerId": "C-1001", "placedOn": "2026-11-28", "itemCount": 3, "totalCents": 12850, "currency": "USD", "status": "processing" },
+  { "id": "O-57940", "customerId": "C-1001", "placedOn": "2026-11-09", "itemCount": 1, "totalCents": 4999, "currency": "USD", "status": "shipped" },
+  { "id": "O-56102", "customerId": "C-1001", "placedOn": "2026-10-17", "itemCount": 2, "totalCents": 7420, "currency": "USD", "status": "delivered" },
+  { "id": "O-54377", "customerId": "C-1001", "placedOn": "2026-09-02", "itemCount": 5, "totalCents": 21075, "currency": "USD", "status": "delivered" },
+  { "id": "O-57311", "customerId": "C-1002", "placedOn": "2026-11-15", "itemCount": 1, "totalCents": 2500, "currency": "USD", "status": "delivered" }
+]

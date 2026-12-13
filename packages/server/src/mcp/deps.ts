@@ -5,6 +5,8 @@ import type { FormContext } from '../forms/defineForm.js';
 import type { FormService } from '../forms/FormService.js';
 import type { ProfileSurface } from '../a2ui/profileSurface.js';
 import type { CustomerRepository, EmailChangeLog } from '../domain/CustomerRepository.js';
+import type { OrderRepository } from '../domain/OrderRepository.js';
+import type { OrdersSurface } from '../a2ui/ordersSurface.js';
 import type { customerProfileSchema } from '../forms/customerProfile.form.js';
 
 export const APP_RESOURCE_URI = 'ui://customer-profile/app';
@@ -25,6 +27,9 @@ export interface ServerDeps {
   emailChanges: EmailChangeLog;
   form: FormService<typeof customerProfileSchema>;
   surface: ProfileSurface<typeof customerProfileSchema>;
+  orders: OrderRepository;
+  /** Second surface (`order-history`) in the same app instance as the profile. */
+  ordersSurface: OrdersSurface;
   /** Simulated caller identity (no OAuth in the spike). */
   callerId: string;
   /** Returns the built single-file app, or undefined if `pnpm build` has not run. */

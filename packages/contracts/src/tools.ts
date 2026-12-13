@@ -2,7 +2,10 @@ import type { BrandTheme } from './theme.js';
 import type { Customer } from './customer.js';
 import type { FieldErrors } from './errors.js';
 
-/** Every MCP tool the server exposes. Only `openProfile` is visible to the model. */
+/**
+ * Every MCP tool the server exposes. Only `openProfile` is visible to the model.
+ * `showOrders` and `hideOrders` drive a second surface (`order-history`) in the same app instance.
+ */
 export const TOOLS = {
   openProfile: 'open_customer_profile',
   switchView: 'switch_profile_view',
@@ -11,6 +14,8 @@ export const TOOLS = {
   checkPostalCode: 'check_postal_code',
   updateProfile: 'update_customer_profile',
   setTheme: 'set_theme_preference',
+  showOrders: 'show_recent_orders',
+  hideOrders: 'hide_recent_orders',
 } as const;
 
 export type ToolName = (typeof TOOLS)[keyof typeof TOOLS];

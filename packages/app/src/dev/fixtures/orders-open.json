@@ -1,0 +1,216 @@
+[
+  {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "order-history"
+    }
+  },
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "order-history",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "order-history",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "orders_card"
+          ]
+        },
+        {
+          "id": "orders_card",
+          "component": "Card",
+          "child": "orders_body"
+        },
+        {
+          "id": "orders_body",
+          "component": "Column",
+          "children": [
+            "orders_title",
+            "orders_list",
+            "orders_divider",
+            "orders_actions"
+          ]
+        },
+        {
+          "id": "orders_title",
+          "component": "Text",
+          "text": "## Recent orders"
+        },
+        {
+          "id": "orders_list",
+          "component": "Column",
+          "children": [
+            "order_0",
+            "order_1",
+            "order_2",
+            "order_3"
+          ]
+        },
+        {
+          "id": "order_0",
+          "component": "Column",
+          "children": [
+            "order_0_label",
+            "order_0_detail"
+          ]
+        },
+        {
+          "id": "order_0_label",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/0/label"
+          }
+        },
+        {
+          "id": "order_0_detail",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/0/detail"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "order_1",
+          "component": "Column",
+          "children": [
+            "order_1_label",
+            "order_1_detail"
+          ]
+        },
+        {
+          "id": "order_1_label",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/1/label"
+          }
+        },
+        {
+          "id": "order_1_detail",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/1/detail"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "order_2",
+          "component": "Column",
+          "children": [
+            "order_2_label",
+            "order_2_detail"
+          ]
+        },
+        {
+          "id": "order_2_label",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/2/label"
+          }
+        },
+        {
+          "id": "order_2_detail",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/2/detail"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "order_3",
+          "component": "Column",
+          "children": [
+            "order_3_label",
+            "order_3_detail"
+          ]
+        },
+        {
+          "id": "order_3_label",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/3/label"
+          }
+        },
+        {
+          "id": "order_3_detail",
+          "component": "Text",
+          "text": {
+            "@path": "/orders/3/detail"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "orders_divider",
+          "component": "Divider"
+        },
+        {
+          "id": "orders_actions",
+          "component": "Row",
+          "children": [
+            "orders_close"
+          ],
+          "justify": "end"
+        },
+        {
+          "id": "orders_close",
+          "component": "Button",
+          "child": "orders_close_label",
+          "action": {
+            "event": {
+              "name": "hide_recent_orders",
+              "context": {
+                "customerId": {
+                  "@path": "/customerId"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "orders_close_label",
+          "component": "Text",
+          "text": "Close"
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "order-history",
+      "path": "/",
+      "value": {
+        "customerId": "C-1001",
+        "orders": [
+          {
+            "id": "O-58213",
+            "label": "**O-58213** · $128.50",
+            "detail": "Nov 28, 2026 · 3 items · Processing"
+          },
+          {
+            "id": "O-57940",
+            "label": "**O-57940** · $49.99",
+            "detail": "Nov 9, 2026 · 1 item · Shipped"
+          },
+          {
+            "id": "O-56102",
+            "label": "**O-56102** · $74.20",
+            "detail": "Oct 17, 2026 · 2 items · Delivered"
+          },
+          {
+            "id": "O-54377",
+            "label": "**O-54377** · $210.75",
+            "detail": "Sep 2, 2026 · 5 items · Delivered"
+          }
+        ]
+      }
+    }
+  }
+]

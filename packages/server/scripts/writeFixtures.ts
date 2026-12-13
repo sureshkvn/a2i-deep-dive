@@ -25,6 +25,7 @@ for (const variant of CATALOG_VARIANTS) {
   fixtures[`open-${variant}`] = deps.surface.open(customer, variant);
   fixtures[`edit-${variant}`] = deps.surface.edit(customer.id, loaded.version, loaded.values, variant);
 }
+fixtures['orders-open'] = deps.ordersSurface.open(customer.id, await deps.orders.recentForCustomer(customer.id, 5));
 fixtures['json-schema'] = deps.form.jsonSchema();
 fixtures['field-specs'] = deps.form.fieldSpecs();
 

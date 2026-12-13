@@ -190,6 +190,22 @@ classDiagram
     }
   }
 
+  namespace orders_ts {
+    class Order {
+      +id string
+      +customerId string
+      +placedOn ISO date
+      +itemCount number
+      +totalCents number
+      +currency USD
+      +status OrderStatus
+    }
+    class ORDERS_SURFACE_ID {
+      <<const>>
+      order-history
+    }
+  }
+
   Customer *-- Address
   Customer --> BrandTheme
   CustomerProfileValues ..> Customer : subset of
@@ -220,6 +236,7 @@ classDiagram
   OpenProfileOutput --> BrandTheme
   UpdateProfileOutput --> Customer
   UpdateProfileOutput --> FieldErrors
+  Order ..> Customer : customerId
 ```
 
 ## server
@@ -258,6 +275,12 @@ classDiagram
       update_customer_profile, set_theme_preference,
       all visibility app
     }
+    class ordersTools_ts {
+      <<function>>
+      +registerOrdersTools(server, deps)
+      show_recent_orders, hide_recent_orders,
+      visibility app
+    }
     class deps_ts {
       <<module>>
       +APP_RESOURCE_URI
@@ -271,6 +294,8 @@ classDiagram
       +emailChanges EmailChangeLog
       +form FormService
       +surface ProfileSurface
+      +orders OrderRepository
+      +ordersSurface OrdersSurface
       +callerId string
       +loadAppHtml() string
       +now() Date
@@ -385,6 +410,11 @@ classDiagram
       +profileCardComponents() A2uiComponent[]
       +cardViewModel(customer, catalog)
     }
+    class OrdersSurface {
+      +surfaceId string = order-history
+      +open(customerId, orders) delete, create, components, data
+      +close() deleteSurface
+    }
   }
 
   namespace domain_and_infra {
@@ -406,6 +436,13 @@ classDiagram
     }
     class InMemoryEmailChangeLog {
       -events Map
+    }
+    class OrderRepository {
+      <<interface>>
+      +recentForCustomer(customerId, limit) Order[]
+    }
+    class InMemoryOrderRepository {
+      +fromFile(path)$
     }
     class UpdateOutcome {
       <<union>>
@@ -436,6 +473,12 @@ classDiagram
   createMcpServer ..> appResource_ts
   createMcpServer ..> entryTool_ts
   createMcpServer ..> formTools_ts
+  createMcpServer ..> ordersTools_ts
+  ordersTools_ts --> ServerDeps
+  ServerDeps --> OrderRepository
+  ServerDeps --> OrdersSurface
+  OrdersSurface ..> messages_ts
+  InMemoryOrderRepository ..|> OrderRepository
   appResource_ts ..> deps_ts : appResourceUri
   entryTool_ts ..> deps_ts : toolResult
   formTools_ts ..> deps_ts : toolResult

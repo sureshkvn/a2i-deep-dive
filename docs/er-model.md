@@ -98,7 +98,7 @@ Mermaid's crow's-foot notation: `||` means exactly one, `o|` means zero or one, 
 | Tool call → A2UI message | 1 to 0..* | Check tools and `set_theme_preference` carry none |
 | A2UI message → Surface | 0..* to 1 | Every message names one `surfaceId`. Together with the previous row, this makes **tools to surfaces many-to-many**. |
 | App instance → Surface | 1 to 0..* | One `MessageProcessor` can hold several surfaces |
-| Surface → Catalog | 0..* to 1 | Exactly one catalog per surface, fixed by `createSurface`. Catalogs are shared. |
+| Surface → Catalog | 0..* to 1 | One default catalog per surface, fixed by `createSurface`. Catalogs are shared. In A2UI v1.0 a single component can name another registered catalog with `@catalogId`. |
 | Surface → Data model | 1 to 1 | Each surface has its own data model |
 | Surface → Component instance | 1 to 1..* | The flat component list, linked by id |
 | Component instance → Catalog entry | 0..* to 1 | Its type must exist in **its surface's** catalog |
@@ -112,10 +112,10 @@ Mermaid's crow's-foot notation: `||` means exactly one, `o|` means zero or one, 
 | Entity | Count | Detail |
 |---|---|---|
 | MCP server | 1 | Logically one. Physically a new `McpServer` per POST. |
-| Tool | 7 | 1 visible to the model (`open_customer_profile`), 6 app-only: `switch_profile_view`, 3 checks, `update_customer_profile`, `set_theme_preference` |
+| Tool | 9 | 1 visible to the model (`open_customer_profile`), 8 app-only: `switch_profile_view`, 3 checks, `update_customer_profile`, `set_theme_preference`, `show_recent_orders`, `hide_recent_orders` |
 | UI resource | 1 | `ui://customer-profile/app/<hash>`, linked only by `open_customer_profile` |
 | App instance | 1 per open | Each `open_customer_profile` call gets a new iframe |
-| Surface | 1 per app instance | `customer-profile`, whose `root` slot holds either the card or the edit form |
-| Catalog | 2 shipped, 1 per surface | Custom (`PROFILE_CATALOG_ID`) or basic (`BASIC_CATALOG_ID`), chosen at open |
+| Surface | 1 or 2 per app instance | `customer-profile`, whose `root` slot holds either the card or the edit form. Plus `order-history` (basic catalog) while Recent orders is open. |
+| Catalog | 2 shipped, 1 per surface | The profile uses custom (`PROFILE_CATALOG_ID`) or basic (`BASIC_CATALOG_ID`), chosen at open. `order-history` always uses basic, so one iframe can show both catalogs at once. |
 | React implementation | 9 | 8 basic components in both catalogs, plus `ValidatedForm` in the custom catalog only |
 | Catalog entry | 17 | 9 in the custom catalog plus 8 in the basic catalog |

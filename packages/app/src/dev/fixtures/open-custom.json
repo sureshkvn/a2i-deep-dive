@@ -80,9 +80,30 @@
           "id": "card_actions",
           "component": "Row",
           "children": [
+            "card_orders",
             "card_edit"
           ],
           "justify": "end"
+        },
+        {
+          "id": "card_orders",
+          "component": "Button",
+          "child": "card_orders_label",
+          "action": {
+            "event": {
+              "name": "show_recent_orders",
+              "context": {
+                "customerId": {
+                  "@path": "/customer/id"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "card_orders_label",
+          "component": "Text",
+          "text": "Recent orders"
         },
         {
           "id": "card_edit",

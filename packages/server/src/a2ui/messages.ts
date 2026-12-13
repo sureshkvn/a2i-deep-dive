@@ -18,6 +18,9 @@ export const a2ui = {
   updateDataModel(surfaceId: string, path: string, value: unknown): A2uiMessage {
     return { version: A2UI_VERSION, updateDataModel: { surfaceId, path, value } };
   },
+  deleteSurface(surfaceId: string): A2uiMessage {
+    return { version: A2UI_VERSION, deleteSurface: { surfaceId } };
+  },
 };
 
 export const path = (pointer: string): A2uiPath => ({ '@path': pointer });

@@ -1,6 +1,7 @@
 import {
   A2UI_VERSION,
   FORM_ERROR_KEY,
+  ORDERS_SURFACE_ID,
   PROFILE_SURFACE_ID,
   TOOLS,
   type A2uiMessage,
@@ -16,6 +17,7 @@ import openCustom from '../dev/fixtures/open-custom.json';
 import openBasic from '../dev/fixtures/open-basic.json';
 import editCustom from '../dev/fixtures/edit-custom.json';
 import editBasic from '../dev/fixtures/edit-basic.json';
+import ordersOpen from '../dev/fixtures/orders-open.json';
 import jsonSchema from '../dev/fixtures/json-schema.json';
 import fieldSpecs from '../dev/fixtures/field-specs.json';
 import { JsonSchemaValidator } from '../validation/jsonSchemaValidation.js';
@@ -110,6 +112,11 @@ export class MockServerGateway implements ServerGateway {
         return this.submit(args, catalog);
       case TOOLS.setTheme:
         return { messages: [], data: { ok: true }, text: 'saved', isError: false };
+      // Second surface in the same app instance (recorded from the server's OrdersSurface).
+      case TOOLS.showOrders:
+        return ok(clone(ordersOpen as A2uiMessage[]));
+      case TOOLS.hideOrders:
+        return ok([{ version: A2UI_VERSION, deleteSurface: { surfaceId: ORDERS_SURFACE_ID } }]);
       default:
         return { messages: [], text: `mock: unknown tool ${tool}`, isError: true };
     }

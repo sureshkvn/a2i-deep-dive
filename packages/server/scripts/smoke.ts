@@ -88,6 +88,20 @@ const again = await call(TOOLS.updateProfile, { customerId: 'C-1001', version: v
 expect('first save with a fresh key succeeds', first.structuredContent?.ok === true, first.structuredContent);
 expect('same idempotency key returns the same result', again.structuredContent?.ok === true, again.structuredContent);
 
+// Second surface in the same app instance
+expect('orders tools are app-only', JSON.stringify(visibility(TOOLS.showOrders)) === '["app"]' && JSON.stringify(visibility(TOOLS.hideOrders)) === '["app"]');
+const shown = await call(TOOLS.showOrders, { customerId: 'C-1001' });
+const shownMsgs = extractA2uiMessages(shown);
+expect(
+  'show_recent_orders: delete + create order-history, then components and data',
+  JSON.stringify(shownMsgs.map((m) => Object.keys(m).find((k) => k !== 'version'))) === '["deleteSurface","createSurface","updateComponents","updateDataModel"]' &&
+    shownMsgs.every((m) => JSON.stringify(m).includes('"surfaceId":"order-history"')),
+  shownMsgs.map((m) => Object.keys(m)),
+);
+expect('show_recent_orders: recent orders listed', shown.structuredContent?.count === 4, shown.structuredContent);
+const hidden = await call(TOOLS.hideOrders, { customerId: 'C-1001' });
+expect('hide_recent_orders: only deleteSurface order-history', JSON.stringify(extractA2uiMessages(hidden)) === '[{"version":"1.0","deleteSurface":{"surfaceId":"order-history"}}]', extractA2uiMessages(hidden));
+
 await client.close();
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
 process.exit(failures ? 1 : 0);

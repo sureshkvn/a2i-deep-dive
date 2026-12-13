@@ -31,13 +31,13 @@ Diagrams: [ER model](docs/er-model.md) (MCP Apps and A2UI terms with their cardi
 
 ```text
 packages/
-├── contracts/   shared types: A2UI message subset, FieldErrors, tool names, ValidatedFormSpec, themes
+├── contracts/   shared types: A2UI message subset, FieldErrors, tool names, ValidatedFormSpec, themes, orders
 ├── server/
 │   ├── src/forms/            defineForm, customerProfile.form (single source of truth), FormService
 │   ├── src/validation/       server-rule runner, zod → FieldErrors, phone + ZIP helpers
-│   ├── src/a2ui/             message builders, card view, ProfileSurface, strategies/ (custom | basic)
-│   ├── src/mcp/              entry tool, form tools (view switch, checks, submit, theme), ui:// resource
-│   ├── src/domain|infra/     CustomerRepository port + in-memory adapter (data/customers.json)
+│   ├── src/a2ui/             message builders, card view, ProfileSurface, OrdersSurface, strategies/ (custom | basic)
+│   ├── src/mcp/              entry tool, form tools (view switch, checks, submit, theme), orders tools, ui:// resource
+│   ├── src/domain|infra/     Customer and Order repository ports + in-memory adapters (data/*.json)
 │   ├── src/theme/            themePolicy (argument > saved preference > season > default)
 │   ├── src/composition.ts    composition root
 │   └── scripts/              smoke.ts (MCP client E2E), writeFixtures.ts
@@ -77,6 +77,15 @@ packages/
 | Data binding | Card Text components bound to `/customer/*` and `/view/*`; a save sends only `updateDataModel` |
 | Design tokens | `app/src/theme/tokens.css` → `brands.css` (holiday/summer × light/dark) |
 | Test double | `MockServerGateway` + `app/test/fixtures.test.ts` (server payloads validated by web_core v1.0) |
+| Several surfaces in one app instance | `SurfaceHost` renders every surface the `MessageProcessor` holds; `app/test/twoSurfaces.test.ts` |
+
+**A second surface in the same app instance** (Recent orders)
+
+The card's **Recent orders** button calls the app-only tool `show_recent_orders`. Its result opens a second surface, `order-history`, below the profile in the **same iframe**. A model call to a UI tool would open a new iframe, so a second surface in the same app instance has to come from a call the app makes, or from the entry tool's own result. The orders surface uses the basic catalog, whichever catalog the profile uses. It has its own data model, and its **Close** button (`hide_recent_orders`) sends only `deleteSurface order-history`. Editing and saving the profile never touches it.
+
+- The server is stateless, so it can't know whether the surface is already open. `createSurface` on an existing id is an error, while `deleteSurface` on a missing id does nothing. `OrdersSurface.open()` therefore sends delete-then-create, which also works as a refresh.
+- The app needed **no code changes**: `SurfaceHost` already renders every surface, and button events are sent to tools by name. A new surface is a server-only change, as long as it uses components the bundle already has.
+- Files: `server/src/a2ui/ordersSurface.ts`, `server/src/mcp/ordersTools.ts`, `server/src/domain/OrderRepository.ts`, `server/data/orders.json`.
 
 **Validation tiers** (Customer Profile)
 

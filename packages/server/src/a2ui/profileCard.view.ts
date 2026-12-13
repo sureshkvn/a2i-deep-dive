@@ -16,7 +16,13 @@ export function profileCardComponents(): A2uiComponent[] {
     ui.text('card_email', fmt('**Email** ${/customer/email}')),
     ui.text('card_phone', fmt('**Phone** ${/customer/phone}')),
     ui.divider('card_divider'),
-    ui.row('card_actions', ['card_edit'], { justify: 'end' }),
+    ui.row('card_actions', ['card_orders', 'card_edit'], { justify: 'end' }),
+    // Opens a SECOND surface (`order-history`) in this same iframe.
+    ui.button('card_orders', 'card_orders_label', {
+      name: TOOLS.showOrders,
+      context: { customerId: path('/customer/id') },
+    }),
+    ui.text('card_orders_label', 'Recent orders'),
     ui.button(
       'card_edit',
       'card_edit_label',

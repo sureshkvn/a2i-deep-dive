@@ -280,6 +280,58 @@ sequenceDiagram
 
 ---
 
+## 4. A second surface in the same app instance (Recent orders)
+
+This works the same in Claude and the dev host, because it is driven by app-only tool calls from inside the iframe. The `MessageProcessor` sends each message to the surface its `surfaceId` names, so the two surfaces never affect each other.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as User
+  box rgb(228,238,246) App iframe (one app instance)
+    participant UI as SurfaceHost
+    participant MP as MessageProcessor
+    participant GW as McpServerGateway
+  end
+  participant H as Host (Claude or dev host)
+  box rgb(232,244,232) MCP server
+    participant OT as ordersTools
+    participant OS as OrdersSurface
+    participant OR as OrderRepository
+  end
+
+  Note over UI,MP: customer-profile is already showing (created by open_customer_profile)
+  U->>UI: clicks Recent orders on the card
+  UI->>MP: action event, name show_recent_orders
+  MP->>GW: runtime.callTool(show_recent_orders, customerId)
+  GW->>H: tools/call over postMessage
+  H->>OT: tools/call show_recent_orders
+  OT->>OR: recentForCustomer(customerId, 5)
+  OT->>OS: open(customerId, orders)
+  OS-->>OT: deleteSurface, createSurface (basic catalog), updateComponents, updateDataModel
+  OT-->>GW: result, every message has surfaceId order-history
+  GW->>MP: processMessages()
+  rect rgb(255,248,225)
+    MP->>MP: deleteSurface order-history does nothing (not open yet)
+    MP->>MP: createSurface order-history, a separate catalog and data model
+  end
+  MP-->>UI: onSurfaceCreated, which renders a second A2uiSurface below the profile
+
+  Note over U,OR: Edit and Save on the profile send messages to customer-profile only, so order-history is untouched
+
+  U->>UI: clicks Close on the orders surface
+  UI->>MP: action event, name hide_recent_orders
+  MP->>GW: runtime.callTool(hide_recent_orders)
+  GW->>H: tools/call over postMessage
+  H->>OT: tools/call hide_recent_orders
+  OT->>OS: close()
+  OT-->>GW: deleteSurface order-history
+  GW->>MP: processMessages()
+  MP-->>UI: onSurfaceDeleted, and only the profile remains
+```
+
+---
+
 ## What the comparison shows
 
 - **The app doesn't change between setups. Only the `ServerGateway` adapter does.** Everything from `A2uiRuntime` down (MessageProcessor, catalog, `ValidatedForm`, `useRemoteCheck`) is the same code in all three diagrams. That's the point of the gateway port.
