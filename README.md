@@ -27,6 +27,8 @@ The caller identity is simulated with `SPIKE_CALLER_ID` (default `C-1001`). Open
 
 ## Layout
 
+Diagrams: [ER model](docs/er-model.md) (MCP Apps and A2UI terms with their cardinalities), [object models](docs/object-models.md) (contracts, server, app) and [sequence diagrams](docs/sequence-diagrams.md) (Claude vs. the dev host vs. the mock gateway).
+
 ```text
 packages/
 ├── contracts/   shared types: A2UI message subset, FieldErrors, tool names, ValidatedFormSpec, themes
